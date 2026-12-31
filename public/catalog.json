@@ -1418,5 +1418,16 @@
     "description": "Pick a starting square and use the numbers to find every mine without guessing. If you get stuck, a hint explains the next deduction.",
     "added": "2026-12-31",
     "embed": false
+  },
+  {
+    "id": "repoquest",
+    "title": "RepoQuest",
+    "author": "Sangram More",
+    "url": "https://metraflaxtech-png.github.io/repoquest/",
+    "category": "Explore",
+    "kind": "explore/walk",
+    "description": "Paste a public GitHub repository and walk around a pixel-art map of its main files, with districts, guardians and paths showing links between files. Free in browser, no account needed.",
+    "added": "2026-12-31",
+    "embed": false
   }
 ]

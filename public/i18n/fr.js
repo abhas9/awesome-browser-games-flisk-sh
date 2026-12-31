@@ -11,7 +11,8 @@ export const page = {
 export const text = {
   'Trending today': 'Tendances du jour',
   'New browser games': 'Nouveaux jeux navigateur',
-  'The Trending today and New browser games rows come from Flisk Ranker, which scans Hacker News every day. Nobody here has played those, and they open on their own sites. Their pictures load from those sites.': 'Les rangées « Tendances du jour » et « Nouveaux jeux navigateur » viennent de Flisk Ranker, qui parcourt Hacker News chaque jour. Personne ici n’a joué à ces jeux, et ils s’ouvrent sur leurs propres sites. Leurs images viennent de ces sites.',
+  'Made and hosted by {author}. Found by Flisk Ranker, and nobody here has played it yet.': 'Créé et hébergé par {author}. Trouvé par Flisk Ranker ; personne ici n’y a encore joué.',
+  'The Trending today and New browser games rows come from Flisk Ranker, which scans Hacker News every day. Nobody here has played those. Each opens on its own page here and plays from its maker’s site. Their pictures load from those sites.': 'Les rangées « Tendances du jour » et « Nouveaux jeux navigateur » viennent de Flisk Ranker, qui parcourt Hacker News chaque jour. Personne ici n’a joué à ces jeux. Chacun s’ouvre sur sa page ici et se joue depuis le site de son auteur. Leurs images viennent de ces sites.',
   '{group}: {kind}': '{group} : {kind}',
   'Home': 'Accueil', 'Feed': 'Fil', 'Saved': 'Enregistrés', 'Switch account': 'Changer de compte', 'How Games works': 'Comment marche Games', 'Privacy': 'Confidentialité', 'Light / dark': 'Clair / sombre', 'Personal': 'Personnel', 'Community': 'Communauté',
   'Search': 'Rechercher', 'Search games': 'Rechercher des jeux', 'Toggle sidebar': 'Afficher ou masquer le menu', '＋ Add game': '＋ Ajouter un jeu', '＋ Add a game': '＋ Ajouter un jeu',

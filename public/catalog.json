@@ -1319,5 +1319,37 @@
     "description": "Seven synchronized daily NBA puzzle games resetting at midnight ET (3x3 NBA Grid, Basketball Connections, Guess the Player, NBA Wordle, Higher or Lower, Trivia, and animated Guess the Jumpshot), plus unlimited modes and CBA simulators. Free in browser with no account required.",
     "added": "2026-12-30",
     "embed": false
+  },
+  {
+    "id": "walk-and-guess",
+    "title": "Walk and Guess",
+    "author": "John Goo",
+    "url": "https://walkandguess.com/?utm_source=flisk_games",
+    "thumb": "https://walkandguess.com/assets/walkandguess-cover.jpg",
+    "category": "Explore",
+    "kind": "explore/walk",
+    "about": [
+      "city",
+      "history",
+      "weather"
+    ],
+    "description": "Free, ad-free, zero-login 3D city-walking geography game across hundreds of historic world cities in 180+ countries (with new ones added regularly). Walk the streets using real-time weather and cultural discovery cards, and unlock city-themed 3D outfit swaps on correct guesses.",
+    "added": "2026-12-31",
+    "embed": false
+  },
+  {
+    "id": "wherele",
+    "title": "Wherele",
+    "author": "John Goo",
+    "url": "https://wherele.com/?utm_source=flisk_games",
+    "thumb": "https://wherele.com/og-cover.jpg",
+    "category": "Party and quiz",
+    "kind": "party/quiz",
+    "play": [
+      "daily"
+    ],
+    "description": "Free, ad-free, zero-login daily audio-geography puzzle: take a 5-stop World Tour across 100+ world languages & regional accents (with 10 UI languages), listen to spoken voices, and pinpoint speaker origins on the world map.",
+    "added": "2026-12-31",
+    "embed": false
   }
 ]

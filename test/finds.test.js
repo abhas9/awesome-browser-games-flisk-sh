@@ -4,9 +4,9 @@ import { FINDS, loadFinds, rows } from '../public/finds.js';
 
 const game = (title, more = {}) => ({ title, url: `https://example.com/${title}`, ...more });
 
-test('finds are split into what can be played, what is new and what is rising', () => {
-  const got = rows({ more: [game('a'), { title: 'bad', url: 'javascript:alert(1)' }], items: [game('b', { released: true }), game('c')] });
-  expect(got.map((r) => [r.id, r.list.map((x) => x.title)])).toEqual([['browser', ['a']], ['new', ['b']], ['rising', ['c']]]);
+test('finds are split into what is trending and what is new', () => {
+  const got = rows({ items: [game('a'), { title: 'bad', url: 'javascript:alert(1)' }], more: [game('b')] });
+  expect(got.map((r) => [r.id, r.list.map((x) => x.title)])).toEqual([['trending', ['a']], ['new', ['b']]]);
   expect(rows(null)).toEqual([]);
 });
 

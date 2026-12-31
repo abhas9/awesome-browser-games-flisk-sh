@@ -1,16 +1,14 @@
-// What Ranker's daily scanner found (docs/adr/0008): browser games their makers showed, and what is new and rising on Steam.
+// What Ranker's daily scanner found (docs/adr/0008): browser games their makers showed, trending and new.
 // Nobody here has played them, so they stand apart from the catalog and each card opens on the game's own site.
 export const FINDS = 'https://ranker.flisk.si/api/v1/games';
-const EACH = 12;
+const EACH = 24;
 
-/** The three rows from Ranker's answer. A row with nothing is left out. */
+/** The two rows from Ranker's answer: the trending games, then the newest. A row with nothing is left out. */
 export function rows(data) {
   const ok = (list) => (Array.isArray(list) ? list : []).filter((x) => x && x.title && /^https:\/\//.test(x.url));
-  const steam = ok(data?.items);
   return [
-    { id: 'browser', list: ok(data?.more).slice(0, EACH) },
-    { id: 'new', list: steam.filter((x) => x.released).slice(0, EACH) },
-    { id: 'rising', list: steam.filter((x) => !x.released).slice(0, EACH) },
+    { id: 'trending', list: ok(data?.items).slice(0, EACH) },
+    { id: 'new', list: ok(data?.more).slice(0, EACH) },
   ].filter((row) => row.list.length);
 }
 

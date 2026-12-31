@@ -1,5 +1,6 @@
 import { AFTER, https, LEAST, pickAd, pickFor, topicsOfList } from '/ad.js';
 import { canonicalOf } from '/address.js';
+import { loadFinds } from '/finds.js';
 import { hover, openReadme, repoOf } from '/more.js';
 import { upNext } from '/next.js';
 import { homeOrder } from '/order.js';
@@ -43,6 +44,7 @@ const store = {
 };
 
 let games = [];
+let finds = []; // rows of what the scanner found (docs/adr/0008)
 let popular = []; // ids of the most opened games
 let order = []; // the games as the home page shows them (docs/adr/0005)
 let arriving = false; // the next home page is a new arrangement, so its cards come in one after another
@@ -151,6 +153,26 @@ function matches(game) {
   return !q || `${game.title} ${game.author} ${kindName(game)} ${game.kind || ''} ${(game.about || []).join(' ')} ${game.madeWith || ''} ${game.description} ${about(game)}`.toLowerCase().includes(q);
 }
 
+// A picture that does not load leaves the tile with the game's name.
+function foundPicture(x) {
+  const tile = () => el('div', { class: 'thumb blank' }, el('span', {}, x.title));
+  if (!x.image) return tile();
+  return el('img', { class: 'thumb', src: x.image, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer', onerror: (e) => e.currentTarget.replaceWith(tile()) });
+}
+
+// A found game: a picture when its source has one, else a tile with its name. It opens on its own site.
+function findCard(x) {
+  const meta = [x.released ? t('New on Steam') : x.fresh ? t('New on the chart') : x.climbed > 0 ? t('Up {n} places', { n: x.climbed }) : '', x.by].filter(Boolean).join(' · ');
+  return el('a', { class: 'card', href: x.url, target: '_blank', rel: 'noopener nofollow' },
+    foundPicture(x),
+    el('div', { class: 'meta' }, el('div', {}, el('h3', {}, x.title), el('p', {}, meta), x.about && el('p', { class: 'say' }, x.about))));
+}
+
+function found(ids) {
+  const names = { browser: t('Found today: play in your browser'), new: t('Just released'), rising: t('Rising now') };
+  return finds.filter((row) => ids.includes(row.id)).map((row) => el('section', { class: 'finds' }, el('h2', {}, names[row.id]), el('div', { class: 'strip' }, ...row.list.map(findCard))));
+}
+
 function home() {
   const top = (g) => String(g.kind || '').split('/')[0];
   const has = (list, of) => (name) => list.some((g) => of(g) === name);
@@ -178,7 +200,10 @@ function home() {
     ]),
     inside.length > 1 && row(t('Kinds of {kind}', { kind: t(kinds[category].label) }), inside.map(([k, name]) => chip(t(name), part === k, () => { part = part === k ? '' : k; }))),
     models.length > 0 && row(t('Made with'), models.map((name) => chip(t('Made with {model}', { model: name }), made === name, () => { made = made === name ? '' : name; }))),
+    // What is new today stands on top of the plain home page, what is rising at its end (docs/adr/0008).
+    ...(category === 'All' && plain ? found(['browser', 'new']) : []),
     cards,
+    ...(category === 'All' && plain ? found(['rising']) : []),
   ];
 }
 
@@ -326,6 +351,7 @@ function how() {
     el('p', {}, t('The games that people opened most come first. The others are in a new order each time.')),
     el('p', {}, t('The whole catalog is one file, catalog.json. To add a game, open a pull request that adds an entry to it.')),
     el('p', {}, t('Sign in with GitHub to keep a saved list under your name. Saved games stay in this browser.')),
+    el('p', {}, t('Found today and the Steam rows come from Flisk Ranker, which scans Hacker News and Steam every day. Nobody here has played those, and they open on their own sites. Their pictures load from Steam.')),
     el('p', {}, t('One card in the list comes from another site or from Flisk, and says so. We show theirs and they show ours. Nobody pays, and we do not use what you play to choose it.')),
     el('a', { class: 'pill', href: 'https://ads.flisk.si/', target: '_blank', rel: 'noopener' }, t('Get your site shown')),
     el('a', { class: 'pill light', href: 'https://github.com/flisk-sh/awesome-browser-games#add-a-game', target: '_blank', rel: 'noopener' }, t('＋ Add a game')))];
@@ -403,6 +429,8 @@ $('#theme').addEventListener('click', () => {
   store.set('theme', next);
 });
 
+// What the scanner found is not waited for: the home page is drawn again when it arrives.
+loadFinds().then((r) => { finds = r; if (shown && r.length && here() === '/') render(); });
 const me = fetch('/api/me').then((r) => r.json()).then((d) => {
   ad = pickAd(d.ad);
   partners = d.ad;

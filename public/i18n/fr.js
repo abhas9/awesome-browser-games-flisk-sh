@@ -9,6 +9,13 @@ export const page = {
 };
 
 export const text = {
+  'New on Steam': 'Nouveau sur Steam',
+  'New on the chart': 'Nouveau au classement',
+  'Up {n} places': '{n} places gagnées',
+  'Found today: play in your browser': 'Trouvés aujourd’hui : à jouer dans le navigateur',
+  'Just released': 'Tout juste sortis',
+  'Rising now': 'En hausse',
+  'Found today and the Steam rows come from Flisk Ranker, which scans Hacker News and Steam every day. Nobody here has played those, and they open on their own sites. Their pictures load from Steam.': 'Les rangées « Trouvés aujourd’hui » et Steam viennent de Flisk Ranker, qui parcourt Hacker News et Steam chaque jour. Personne ici n’a joué à ces jeux, et ils s’ouvrent sur leurs propres sites. Leurs images sont chargées depuis Steam.',
   '{group}: {kind}': '{group} : {kind}',
   'Home': 'Accueil', 'Feed': 'Fil', 'Saved': 'Enregistrés', 'Switch account': 'Changer de compte', 'How Games works': 'Comment marche Games', 'Privacy': 'Confidentialité', 'Light / dark': 'Clair / sombre', 'Personal': 'Personnel', 'Community': 'Communauté',
   'Search': 'Rechercher', 'Search games': 'Rechercher des jeux', 'Toggle sidebar': 'Afficher ou masquer le menu', '＋ Add game': '＋ Ajouter un jeu', '＋ Add a game': '＋ Ajouter un jeu',

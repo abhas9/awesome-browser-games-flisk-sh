@@ -9,13 +9,9 @@ export const page = {
 };
 
 export const text = {
-  'New on Steam': 'Steam 新品',
-  'New on the chart': '新上榜',
-  'Up {n} places': '上升 {n} 位',
-  'Found today: play in your browser': '今日发现：浏览器里就能玩',
-  'Just released': '刚刚发布',
-  'Rising now': '正在上升',
-  'Found today and the Steam rows come from Flisk Ranker, which scans Hacker News and Steam every day. Nobody here has played those, and they open on their own sites. Their pictures load from Steam.': '“今日发现”和 Steam 栏目来自 Flisk Ranker，它每天扫描 Hacker News 和 Steam。这些游戏我们还没有玩过，会在它们自己的网站打开，图片从 Steam 加载。',
+  'Trending today': '今日热门',
+  'New browser games': '最新网页游戏',
+  'The Trending today and New browser games rows come from Flisk Ranker, which scans Hacker News every day. Nobody here has played those, and they open on their own sites. Their pictures load from those sites.': '“今日热门”和“最新网页游戏”栏目来自 Flisk Ranker，它每天扫描 Hacker News。这些游戏我们还没有玩过，会在它们自己的网站打开，图片也从这些网站加载。',
   '{group}: {kind}': '{group}：{kind}',
   'Home': '首页', 'Feed': '动态', 'Saved': '收藏', 'Switch account': '切换账号', 'How Games works': '关于 Games', 'Privacy': '隐私', 'Light / dark': '浅色 / 深色', 'Personal': '个人', 'Community': '社区',
   'Search': '搜索', 'Search games': '搜索游戏', 'Toggle sidebar': '显示或隐藏侧栏', '＋ Add game': '＋ 添加游戏', '＋ Add a game': '＋ 添加游戏',

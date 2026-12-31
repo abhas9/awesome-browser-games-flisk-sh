@@ -162,14 +162,14 @@ function foundPicture(x) {
 
 // A found game: a picture when its source has one, else a tile with its name. It opens on its own site.
 function findCard(x) {
-  const meta = [x.released ? t('New on Steam') : x.fresh ? t('New on the chart') : x.climbed > 0 ? t('Up {n} places', { n: x.climbed }) : '', x.by].filter(Boolean).join(' · ');
+  const meta = x.by || '';
   return el('a', { class: 'card', href: x.url, target: '_blank', rel: 'noopener nofollow' },
     foundPicture(x),
     el('div', { class: 'meta' }, el('div', {}, el('h3', {}, x.title), el('p', {}, meta), x.about && el('p', { class: 'say' }, x.about))));
 }
 
 function found(ids) {
-  const names = { browser: t('Found today: play in your browser'), new: t('Just released'), rising: t('Rising now') };
+  const names = { trending: t('Trending today'), new: t('New browser games') };
   return finds.filter((row) => ids.includes(row.id)).map((row) => el('section', { class: 'finds' }, el('h2', {}, names[row.id]), el('div', { class: 'strip' }, ...row.list.map(findCard))));
 }
 
@@ -201,9 +201,9 @@ function home() {
     inside.length > 1 && row(t('Kinds of {kind}', { kind: t(kinds[category].label) }), inside.map(([k, name]) => chip(t(name), part === k, () => { part = part === k ? '' : k; }))),
     models.length > 0 && row(t('Made with'), models.map((name) => chip(t('Made with {model}', { model: name }), made === name, () => { made = made === name ? '' : name; }))),
     // What is new today stands on top of the plain home page, what is rising at its end (docs/adr/0008).
-    ...(category === 'All' && plain ? found(['browser', 'new']) : []),
+    ...(category === 'All' && plain ? found(['trending']) : []),
     cards,
-    ...(category === 'All' && plain ? found(['rising']) : []),
+    ...(category === 'All' && plain ? found(['new']) : []),
   ];
 }
 
@@ -351,7 +351,7 @@ function how() {
     el('p', {}, t('The games that people opened most come first. The others are in a new order each time.')),
     el('p', {}, t('The whole catalog is one file, catalog.json. To add a game, open a pull request that adds an entry to it.')),
     el('p', {}, t('Sign in with GitHub to keep a saved list under your name. Saved games stay in this browser.')),
-    el('p', {}, t('Found today and the Steam rows come from Flisk Ranker, which scans Hacker News and Steam every day. Nobody here has played those, and they open on their own sites. Their pictures load from Steam.')),
+    el('p', {}, t('The Trending today and New browser games rows come from Flisk Ranker, which scans Hacker News every day. Nobody here has played those, and they open on their own sites. Their pictures load from those sites.')),
     el('p', {}, t('One card in the list comes from another site or from Flisk, and says so. We show theirs and they show ours. Nobody pays, and we do not use what you play to choose it.')),
     el('a', { class: 'pill', href: 'https://ads.flisk.si/', target: '_blank', rel: 'noopener' }, t('Get your site shown')),
     el('a', { class: 'pill light', href: 'https://github.com/flisk-sh/awesome-browser-games#add-a-game', target: '_blank', rel: 'noopener' }, t('＋ Add a game')))];

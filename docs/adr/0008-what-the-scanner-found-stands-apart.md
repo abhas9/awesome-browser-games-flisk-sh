@@ -8,7 +8,7 @@ The owner asked for trending games that are new every day: Ranker scans, and wha
 
 ## Decision
 
-- The home page shows rows of finds beside the catalog, never inside it: browser games their makers showed on Hacker News, new releases on Steam, and games rising on Steam's chart.
+- The home page shows rows of finds beside the catalog, never inside it: the trending and the newest browser games their makers showed on Hacker News. No Steam or other downloaded games: the owner said on 2026-12-31 that games here means browser games only.
 - The browser asks [`ranker.flisk.si/api/v1/games`](https://ranker.flisk.si/api/v1/games) (Ranker's ADR 0014). Games keeps no copy, and without an answer the page is as before.
 - A found card opens on the game's own site. It gets no page under `/play`, no frame and no saving.
 - To move a find into the catalog, it goes through [0007](0007-what-the-list-accepts.md) like any game.
@@ -22,4 +22,4 @@ The owner asked for trending games that are new every day: Ranker scans, and wha
 ## Consequences
 
 - A found game can be bad. The page How Games works says nobody has played them.
-- Visitors' browsers load Steam's pictures.
+- Visitors' browsers load pictures from the found games' own sites.

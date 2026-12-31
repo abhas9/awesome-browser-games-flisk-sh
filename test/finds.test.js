@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { FINDS, loadFinds, rows } from '../public/finds.js';
+import { asGame, FINDS, loadFinds, rows } from '../public/finds.js';
 
 const game = (title, more = {}) => ({ title, url: `https://example.com/${title}`, ...more });
 
@@ -17,4 +17,8 @@ test('no answer from Ranker means no rows', async () => {
 
 test('the page may ask Ranker', () => {
   expect(readFileSync(new URL('../public/_headers', import.meta.url), 'utf8')).toContain(new URL(FINDS).origin);
+});
+
+test('a find has a page of its own here, named after its site', () => {
+  expect(asGame({ title: 'Pond', url: 'https://www.pond.example/play', image: 'x', about: 'fish' })).toMatchObject({ id: 'found-pond-example', embed: true, author: 'pond.example', thumb: '' });
 });

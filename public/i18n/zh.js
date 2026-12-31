@@ -11,7 +11,8 @@ export const page = {
 export const text = {
   'Trending today': '今日热门',
   'New browser games': '最新网页游戏',
-  'The Trending today and New browser games rows come from Flisk Ranker, which scans Hacker News every day. Nobody here has played those, and they open on their own sites. Their pictures load from those sites.': '“今日热门”和“最新网页游戏”栏目来自 Flisk Ranker，它每天扫描 Hacker News。这些游戏我们还没有玩过，会在它们自己的网站打开，图片也从这些网站加载。',
+  'Made and hosted by {author}. Found by Flisk Ranker, and nobody here has played it yet.': '由 {author} 制作并托管。由 Flisk Ranker 发现，我们还没有人玩过。',
+  'The Trending today and New browser games rows come from Flisk Ranker, which scans Hacker News every day. Nobody here has played those. Each opens on its own page here and plays from its maker’s site. Their pictures load from those sites.': '“今日热门”和“最新网页游戏”栏目来自 Flisk Ranker，它每天扫描 Hacker News。这些游戏我们还没有玩过。每个游戏都有自己的页面，从作者的网站加载运行，图片也从这些网站加载。',
   '{group}: {kind}': '{group}：{kind}',
   'Home': '首页', 'Feed': '动态', 'Saved': '收藏', 'Switch account': '切换账号', 'How Games works': '关于 Games', 'Privacy': '隐私', 'Light / dark': '浅色 / 深色', 'Personal': '个人', 'Community': '社区',
   'Search': '搜索', 'Search games': '搜索游戏', 'Toggle sidebar': '显示或隐藏侧栏', '＋ Add game': '＋ 添加游戏', '＋ Add a game': '＋ 添加游戏',

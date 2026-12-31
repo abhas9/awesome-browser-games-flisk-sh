@@ -1,6 +1,6 @@
 import { AFTER, https, LEAST, pickAd, pickFor, topicsOfList } from '/ad.js';
 import { canonicalOf } from '/address.js';
-import { loadFinds } from '/finds.js';
+import { asGame, loadFinds } from '/finds.js';
 import { hover, openReadme, repoOf } from '/more.js';
 import { upNext } from '/next.js';
 import { homeOrder } from '/order.js';
@@ -45,6 +45,7 @@ const store = {
 
 let games = [];
 let finds = []; // rows of what the scanner found (docs/adr/0008)
+let findsIn = false; // Ranker has answered, or will not
 let popular = []; // ids of the most opened games
 let order = []; // the games as the home page shows them (docs/adr/0005)
 let arriving = false; // the next home page is a new arrangement, so its cards come in one after another
@@ -80,6 +81,15 @@ function toggleSaved(id) {
   const list = store.get(savedKey(), []);
   store.set(savedKey(), list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
 }
+
+// A found game leaves Ranker's list after some days, so what is saved keeps its own copy.
+const keptFinds = () => store.get('found', {});
+const foundGames = () => finds.flatMap((row) => row.list);
+function gameAt(id) {
+  const kept = keptFinds()[id];
+  return games.find((g) => g.id === id) || foundGames().find((g) => g.id === id) || (kept && /^https:\/\//.test(kept.url) ? asGame(kept) : null);
+}
+const keep = (game) => store.set('found', { ...keptFinds(), [game.id]: { title: game.title, url: game.url, by: game.author, image: game.thumb, about: game.description, discuss: game.discuss } });
 
 function toast(text) {
   $('#toast').textContent = text;
@@ -156,16 +166,15 @@ function matches(game) {
 // A picture that does not load leaves the tile with the game's name.
 function foundPicture(x) {
   const tile = () => el('div', { class: 'thumb blank' }, el('span', {}, x.title));
-  if (!x.image) return tile();
-  return el('img', { class: 'thumb', src: x.image, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer', onerror: (e) => e.currentTarget.replaceWith(tile()) });
+  if (!x.thumb) return tile();
+  return el('img', { class: 'thumb', src: x.thumb, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer', onerror: (e) => e.currentTarget.replaceWith(tile()) });
 }
 
-// A found game: a picture when its source has one, else a tile with its name. It opens on its own site.
-function findCard(x) {
-  const meta = x.by || '';
-  return el('a', { class: 'card', href: x.url, target: '_blank', rel: 'noopener nofollow' },
-    foundPicture(x),
-    el('div', { class: 'meta' }, el('div', {}, el('h3', {}, x.title), el('p', {}, meta), x.about && el('p', { class: 'say' }, x.about))));
+// A found game: a picture when its source has one, else a tile with its name. It opens on its page here.
+function findCard(game) {
+  return el('a', { class: 'card', href: link(`/play/${game.id}`), 'data-nav': '', onpointerenter: () => warm(game), ontouchstart: () => warm(game) },
+    foundPicture(game),
+    el('div', { class: 'meta' }, el('div', {}, el('h3', {}, game.title), el('p', {}, game.author), game.description && el('p', { class: 'say' }, game.description))));
 }
 
 function found(ids) {
@@ -314,12 +323,12 @@ function showAll(e) {
 function play(game) {
   const frame = player(game);
   const saveLabel = () => [icon(isSaved(game.id) ? 'saved' : 'save'), isSaved(game.id) ? t('Saved (button)') : t('Save')];
-  const save = el('button', { type: 'button', class: 'pill', onclick: () => { toggleSaved(game.id); save.replaceChildren(...saveLabel()); } }, ...saveLabel());
+  const save = el('button', { type: 'button', class: 'pill', onclick: () => { if (game.found) keep(game); toggleSaved(game.id); save.replaceChildren(...saveLabel()); } }, ...saveLabel());
   return [el('div', { class: 'watch' },
     frame,
     el('div', { class: 'next' },
       el('h2', {}, t('Up next')),
-      el('div', { class: 'row' }, ...upNext(games, game).map(card)),
+      el('div', { class: 'row' }, ...(game.found ? foundGames().filter((g) => g.id !== game.id).slice(0, 12).map(findCard) : upNext(games, game).map(card))),
       el('a', { class: 'pill', href: link('/'), 'data-nav': '', onclick: showAll }, t('All games'))),
     el('section', {},
       el('h1', {}, game.title),
@@ -334,6 +343,8 @@ function play(game) {
         save,
         el('a', { class: 'pill', href: `https://github.com/flisk-sh/awesome-browser-games/issues/new?template=report-game.yml&title=${encodeURIComponent(`Report: ${game.id}`)}&game=${encodeURIComponent(`${location.origin}/play/${game.id}`)}`, target: '_blank', rel: 'noopener', title: t('Tell us this game is illegal, copied, shows personal data or is not safe for children') }, t('Report this game'))),
       el('p', { class: 'about' }, about(game)),
+      game.found && el('p', { class: 'credit' }, t('Made and hosted by {author}. Found by Flisk Ranker, and nobody here has played it yet.', { author: game.author }), ' ',
+        game.discuss && el('a', { href: game.discuss, target: '_blank', rel: 'noopener nofollow' }, 'Hacker News')),
       game.post && el('p', { class: 'credit' }, t('Made and hosted by {author}. Listed from their post, not made by Flisk.', { author: game.author })),
       invitation(game)))];
 }
@@ -351,7 +362,7 @@ function how() {
     el('p', {}, t('The games that people opened most come first. The others are in a new order each time.')),
     el('p', {}, t('The whole catalog is one file, catalog.json. To add a game, open a pull request that adds an entry to it.')),
     el('p', {}, t('Sign in with GitHub to keep a saved list under your name. Saved games stay in this browser.')),
-    el('p', {}, t('The Trending today and New browser games rows come from Flisk Ranker, which scans Hacker News every day. Nobody here has played those, and they open on their own sites. Their pictures load from those sites.')),
+    el('p', {}, t('The Trending today and New browser games rows come from Flisk Ranker, which scans Hacker News every day. Nobody here has played those. Each opens on its own page here and plays from its maker’s site. Their pictures load from those sites.')),
     el('p', {}, t('One card in the list comes from another site or from Flisk, and says so. We show theirs and they show ours. Nobody pays, and we do not use what you play to choose it.')),
     el('a', { class: 'pill', href: 'https://ads.flisk.si/', target: '_blank', rel: 'noopener' }, t('Get your site shown')),
     el('a', { class: 'pill light', href: 'https://github.com/flisk-sh/awesome-browser-games#add-a-game', target: '_blank', rel: 'noopener' }, t('＋ Add a game')))];
@@ -359,19 +370,27 @@ function how() {
 
 function render() {
   const path = here();
-  const game = path.startsWith('/play/') ? games.find((g) => g.id === path.slice(6)) : null;
+  const game = path.startsWith('/play/') ? gameAt(path.slice(6)) : null;
   let content;
   if (path === '/') content = home().filter(Boolean);
   else if (game) content = play(game);
   else if (path === '/feed') content = feed();
-  else if (path === '/saved') content = [grid(games.filter((g) => isSaved(g.id) && matches(g)), t('Nothing saved yet'), t('Press Save on a game to keep it here.'))];
+  else if (path === '/saved') {
+    const kept = Object.keys(keptFinds()).filter(isSaved).map(gameAt).filter((g) => g && matches(g));
+    const saved = games.filter((g) => isSaved(g.id) && matches(g));
+    content = [!saved.length && kept.length ? null : grid(saved, t('Nothing saved yet'), t('Press Save on a game to keep it here.')), kept.length && el('div', { class: 'grid' }, ...kept.map(findCard))].filter(Boolean);
+  }
   else if (path === '/how') content = how();
+  else if (path.startsWith('/play/found-') && !findsIn) content = [empty(t('Loading…'), '')];
   else content = [empty(t('Page not found'), t('That game is not in the catalog.'))];
   hidePop();
   view.replaceChildren(...content);
   document.title = game ? t('{title} · Flisk Games', { title: game.title }) : t('Flisk Games · Play in your browser');
   for (const old of document.querySelectorAll('link[rel=canonical], link[rel=alternate][hreflang]')) old.remove();
-  const address = canonicalOf(path, game, inAddress);
+  // A found game is nobody's checked page: search engines are asked to leave it.
+  document.querySelector('meta[name=robots][data-found]')?.remove();
+  if (game?.found) document.head.append(el('meta', { name: 'robots', content: 'noindex', 'data-found': '' }));
+  const address = game?.found ? '' : canonicalOf(path, game, inAddress);
   if (address) {
     document.head.append(el('link', { rel: 'canonical', href: address }));
     for (const code of [...Object.keys(LANGS), 'x-default']) document.head.append(el('link', { rel: 'alternate', hreflang: code, href: canonicalOf(path, game, code === 'x-default' ? '' : code) }));
@@ -430,7 +449,7 @@ $('#theme').addEventListener('click', () => {
 });
 
 // What the scanner found is not waited for: the home page is drawn again when it arrives.
-loadFinds().then((r) => { finds = r; if (shown && r.length && here() === '/') render(); });
+loadFinds().then((r) => { finds = r; findsIn = true; if (shown && (here().startsWith('/play/found-') || (r.length && here() === '/'))) render(); });
 const me = fetch('/api/me').then((r) => r.json()).then((d) => {
   ad = pickAd(d.ad);
   partners = d.ad;

@@ -1406,5 +1406,17 @@
     "description": "Free imposter word party game for 3 to 16 players in English, Spanish, Portuguese, Japanese, and Simplified Chinese across 10 themed packs. Play Pass & Play on one phone, Solo vs AI Bots, or real-time 5-character QR rooms with zero login or download.",
     "added": "2026-12-31",
     "embed": false
+  },
+  {
+    "id": "minesweeperhq-no-guess",
+    "title": "No Guess Minesweeper",
+    "author": "MinesweeperHQ",
+    "url": "https://minesweeperhq.com/no-guess/",
+    "thumb": "https://minesweeperhq.com/og-board.png",
+    "category": "Puzzle",
+    "kind": "puzzle/logic",
+    "description": "Pick a starting square and use the numbers to find every mine without guessing. If you get stuck, a hint explains the next deduction.",
+    "added": "2026-12-31",
+    "embed": false
   }
 ]

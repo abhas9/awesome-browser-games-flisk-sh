@@ -1367,5 +1367,29 @@
     "description": "Slide a rear-wheel-drive car up a mountain road at night and try to leave one unbroken tire mark, 10,080 meters long, from the docks to the summit. Five cars to tune, free, no account needed.",
     "added": "2026-12-30",
     "embed": false
+  },
+  {
+    "id": "arrow-knot",
+    "title": "Arrow Knot",
+    "author": "Volimbo",
+    "url": "https://volimbo.yowyo.dev/en/arrow-knot/?s=flisk",
+    "thumb": "https://volimbo.yowyo.dev/og/arrow-knot.jpg",
+    "category": "Puzzle",
+    "kind": "puzzle/sliding",
+    "description": "Pull the right thread first and the whole knot comes undone. Every thread is an arrow that slides off the cloth where its tip points, as long as nothing lies in its way. 300 levels, stitched pictures to uncover and no timer. Free, no ads, no account needed.",
+    "added": "2026-12-30",
+    "embed": true
+  },
+  {
+    "id": "paper-blocks",
+    "title": "Paper Blocks",
+    "author": "Volimbo",
+    "url": "https://volimbo.yowyo.dev/en/paper-blocks/?s=flisk",
+    "thumb": "https://volimbo.yowyo.dev/og/paper-blocks.jpg",
+    "category": "Puzzle",
+    "kind": "puzzle/packing",
+    "description": "Fill a row or a column with folded paper and the kites on it fly free. 200 levels in ten paper worlds, twenty kites to collect and an endless mode for your best score. No timer and no lives. Free, no ads, no account needed.",
+    "added": "2026-12-30",
+    "embed": true
   }
 ]

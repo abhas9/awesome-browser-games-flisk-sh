@@ -1391,5 +1391,20 @@
     "description": "Fill a row or a column with folded paper and the kites on it fly free. 200 levels in ten paper worlds, twenty kites to collect and an endless mode for your best score. No timer and no lives. Free, no ads, no account needed.",
     "added": "2026-12-30",
     "embed": true
+  },
+  {
+    "id": "imposterword",
+    "title": "ImposterWord",
+    "author": "ImposterWord",
+    "url": "https://imposter.pikugo.com/",
+    "thumb": "https://imposter.pikugo.com/social/home.png",
+    "category": "Party and quiz",
+    "kind": "party/guess-your-friends",
+    "play": [
+      "friends"
+    ],
+    "description": "Free imposter word party game for 3 to 16 players in English, Spanish, Portuguese, Japanese, and Simplified Chinese across 10 themed packs. Play Pass & Play on one phone, Solo vs AI Bots, or real-time 5-character QR rooms with zero login or download.",
+    "added": "2026-12-31",
+    "embed": false
   }
 ]

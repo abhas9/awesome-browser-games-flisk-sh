@@ -99,11 +99,15 @@ function toast(text) {
 
 const host = (url) => new URL(url).hostname;
 
-// A thumb is a file in /thumbs/ or the game's own share picture on its site, loaded from there and
-// never copied. A game with neither gets a tile with its title.
+// A thumb is a file in /thumbs/ or the game's own share picture on its site, loaded from there and never copied.
+// Where there is none, or it does not load, Ranker's screenshot of the game stands in (its ADR 0014), and a tile
+// with the title only when that is missing too.
 function thumb(game, props = {}) {
-  if (!game.thumb) return el('div', { class: 'thumb blank', ...props }, el('span', {}, game.title));
-  return el('img', { class: 'thumb', src: game.thumb, alt: '', referrerpolicy: 'no-referrer', ...props });
+  const shot = `https://ranker.flisk.si/preview/game-${game.id}.jpg`;
+  const tile = () => el('div', { class: 'thumb blank', ...props }, el('span', {}, game.title));
+  const img = el('img', { class: 'thumb', src: game.thumb || shot, alt: '', referrerpolicy: 'no-referrer', ...props });
+  img.addEventListener('error', () => { if (img.getAttribute('src') === shot) img.replaceWith(tile()); else img.setAttribute('src', shot); });
+  return img;
 }
 
 // "Puzzle: Merge". A game made before the labels loaded, or with a new one, falls back to its category.
